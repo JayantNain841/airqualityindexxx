@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 25% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 185 75% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 65% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 95%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 200 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 90%;
+    --ring: 185 75% 45%;
+
+    --radius: 1rem;
+
+    /* Air Quality Status Colors */
+    --aqi-good: 142 70% 45%;
+    --aqi-moderate: 45 95% 55%;
+    --aqi-unhealthy: 25 95% 55%;
+    --aqi-poor: 0 85% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(185 75% 45%) 0%, hsl(200 80% 60%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(142 65% 55%) 0%, hsl(185 75% 45%) 100%);
+    --gradient-bg: linear-gradient(180deg, hsl(210 25% 98%) 0%, hsl(200 30% 96%) 100%);
+
+    /* Glass effect */
+    --glass-bg: hsla(0, 0%, 100%, 0.7);
+    --glass-border: hsla(210, 20%, 88%, 0.5);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsla(185, 75%, 45%, 0.08);
+    --shadow-md: 0 4px 16px hsla(185, 75%, 45%, 0.12);
+    --shadow-lg: 0 8px 32px hsla(185, 75%, 45%, 0.16);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 30% 8%;
+    --foreground: 210 25% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 25% 95%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 25% 95%;
+
+    --primary: 185 75% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 200 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 18%;
+    --ring: 185 75% 50%;
+
+    /* Air Quality Status Colors - Dark Mode */
+    --aqi-good: 142 70% 50%;
+    --aqi-moderate: 45 95% 60%;
+    --aqi-unhealthy: 25 95% 60%;
+    --aqi-poor: 0 85% 65%;
+
+    /* Gradients - Dark Mode */
+    --gradient-primary: linear-gradient(135deg, hsl(185 75% 35%) 0%, hsl(200 80% 45%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(142 65% 40%) 0%, hsl(185 75% 35%) 100%);
+    --gradient-bg: linear-gradient(180deg, hsl(215 30% 8%) 0%, hsl(215 30% 12%) 100%);
+
+    /* Glass effect - Dark Mode */
+    --glass-bg: hsla(215, 25%, 12%, 0.7);
+    --glass-border: hsla(215, 20%, 20%, 0.5);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}

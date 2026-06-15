@@ -40,7 +40,7 @@ The application can be redeployed on AWS (such as Amazon S3, EC2, or CloudFront)
 
 ## Setup (Local Development)
 ```bash
-git clone https://github.com/<JayantNain841>/aqi-index.git
+git clone https://github.com/JayantNain841/air-quality-index.git
 cd aqi-index
 npm install
 npm run dev
